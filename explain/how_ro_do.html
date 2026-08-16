@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>How to run tflite-micro on RISC-V QEMU</title>
+</head>
+<body>
+<h1>Running tflite-micro hello_world on RISC-V QEMU</h1>
+
+<h2>1. Prerequisites</h2>
+<p>You need to install the GCC toolchain for RISC-V and QEMU user-mode emulator. You also need dependencies for the build script.</p>
+<code>
+sudo apt-get update<br>
+sudo apt-get install -y gcc-riscv64-unknown-elf qemu-user qemu-user-static make xxd python3 curl wget git python3-pip zip unzip<br>
+pip3 install --break-system-packages numpy Pillow
+</code>
+<p>You can run <code>./scripts/install.sh</code> to perform these steps.</p>
+
+<h2>2. Fixing the Build Error</h2>
+<p>During the compilation of <code>tflite-micro</code>, there is an issue with the standard library function <code>std::erfc</code> not being available in the RISC-V toolchain's math headers, as well as a double promotion warning. To fix it, you need to change <code>std::erfc(in * -gelu_internal::kSqrt1_2)</code> to <code>erfcf(in * -gelu_internal::kSqrt1_2)</code> in the file <code>tensorflow/lite/kernels/internal/reference/gelu.h</code> after cloning the repository.</p>
+
+<h2>3. Building the example</h2>
+<p>Clone the tflite-micro repository, apply the fix, and run the makefile for the <code>riscv32_generic</code> target.</p>
+<code>
+git clone https://github.com/Child-pi/tflite-micro.git<br>
+cd tflite-micro<br>
+sed -i 's/std::erfc(in/erfcf(in/g' tensorflow/lite/kernels/internal/reference/gelu.h<br>
+make -f tensorflow/lite/micro/tools/make/Makefile TARGET=riscv32_generic hello_world_test
+</code>
+<p>You can run <code>./scripts/build.sh</code> to perform these steps.</p>
+
+<h2>4. Running the example</h2>
+<p>Run the compiled binary using <code>qemu-riscv32</code> (the 32-bit RISC-V user-mode emulator). You can redirect the output to a log file.</p>
+<code>
+qemu-riscv32 /app/tflite-micro/gen/riscv32_generic_x86_64_default_gcc/bin/hello_world_test &gt; ./record/result.log 2&gt;&amp;1
+</code>
+<p>You can run <code>./scripts/run.sh</code> to perform this step.</p>
+
+</body>
+</html>
