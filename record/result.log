@@ -1,0 +1,13 @@
+
+"Unique Tag","Total ticks across all events with that tag."
+FULLY_CONNECTED, 0
+"total number of ticks", 0
+
+[RecordingMicroAllocator] Arena allocation total 1376 bytes
+[RecordingMicroAllocator] Arena allocation head 128 bytes
+[RecordingMicroAllocator] Arena allocation tail 1248 bytes
+[RecordingMicroAllocator] 'TfLiteEvalTensor data' used 120 bytes with alignment overhead (requested 120 bytes for 10 allocations)
+[RecordingMicroAllocator] 'Persistent TfLiteTensor data' used 80 bytes with alignment overhead (requested 80 bytes for 2 tensors)
+[RecordingMicroAllocator] 'Persistent buffer data' used 668 bytes with alignment overhead (requested 644 bytes for 7 allocations)
+[RecordingMicroAllocator] 'NodeAndRegistration struct' used 96 bytes with alignment overhead (requested 96 bytes for 3 NodeAndRegistration structs)
+~~~ALL TESTS PASSED~~~
